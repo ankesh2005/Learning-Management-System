@@ -1,13 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 @import "tailwindcss";
-@tailwind utilities;
 
 
-* {
-  font-family: 'Outfit', sans-serif;
-}
 
 @theme {
+  --font-sans:'Outfit', sans-serif;
   --text-course-details-heading-small: 26px;
   --text-course-details-heading-small--line-height: 36px;
 
@@ -22,4 +19,10 @@
 
   --text-default: 15px;
   --text-default--line-height: 21px;
+}
+@utility grid-cols-auto {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+body {
+  font-family: var(--font-sans);
 }
