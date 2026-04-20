@@ -1,8 +1,27 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
-const Rating = () => {
+const Rating = ({initalRating,onRate}) => {
+  const [rating ,setRating]=useState(initalRating||0)
+  const handleRating=(value)=>{
+    setRating(value);
+    if(onRate)onRate(value)
+  }
+useEffect(()=>{
+  if(initalRating){
+    setRating(initalRating)
+  }
+},[initalRating])
   return (
-    <div>Rating</div>
+    <div>
+      {Array.from({length:5},(_,idx)=>{
+        const starValue=idx+1
+        return (
+          <span key={idx} className={`text-xl sm:text-sxl cursor-pointer transition-colors ${starValue <= rating?'text-yellow-500':'text-gray-400'}`} onClick={()=>handleRating(starValue)}>
+            &#9733;
+          </span>
+        )
+      })}
+    </div>
   )
 }
 
