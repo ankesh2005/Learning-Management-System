@@ -9,7 +9,7 @@ const CourseCard = ({course}) => {
       <img className='w-full' src={course.courseThumbnail} alt="thumbnail" />
       <div className='p-3 text-left'>
         <h3 className='font-semibold text-base'>{course.courseTitle}</h3>
-        <p className='text-gray-500'>{course.educator.name}</p>
+        <p className='text-gray-500'>Ankesh</p>
         <div className='flex items-center space-x-2'>
           <p>{calculateRating(course)}</p>
           <div className='flex'>
